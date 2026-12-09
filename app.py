@@ -54,14 +54,20 @@ class JobHandler(BaseHTTPRequestHandler):
             "/": "index.html",
             "/index.html": "index.html",
             "/job": "job.html",
+            "/job.html": "job.html",
             "/styles.css": "styles.css",
             "/app.js": "app.js",
             "/job.js": "job.js",
+            "/data/jobs.json": "data/jobs.json",
         }
         if parsed.path in static:
             file = ROOT / static[parsed.path]
             if file.exists():
-                content_type = "text/html" if file.suffix == ".html" else "text/css" if file.suffix == ".css" else "text/javascript"
+                content_type = {
+                    ".html": "text/html",
+                    ".css": "text/css",
+                    ".json": "application/json",
+                }.get(file.suffix, "text/javascript")
                 body = file.read_bytes()
                 self.send_response(200)
                 self.send_header("Content-Type", content_type + "; charset=utf-8")
@@ -117,14 +123,20 @@ def application(environ, start_response):
     static = {
         "/": "index.html",
         "/index.html": "index.html",
+        "/job.html": "job.html",
         "/styles.css": "styles.css",
         "/app.js": "app.js",
         "/job.js": "job.js",
+        "/data/jobs.json": "data/jobs.json",
     }
     if parsed.path in static:
         file = ROOT / static[parsed.path]
         if file.exists():
-            content_type = "text/html" if file.suffix == ".html" else "text/css" if file.suffix == ".css" else "text/javascript"
+            content_type = {
+                ".html": "text/html",
+                ".css": "text/css",
+                ".json": "application/json",
+            }.get(file.suffix, "text/javascript")
             body = file.read_bytes()
             start_response("200 OK", [
                 ("Content-Type", content_type + "; charset=utf-8"),
