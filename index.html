@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fresher Jobs</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Fresh opportunities</p>
+      <h1>Fresher Job Feed</h1>
+    </header>
+    <form id="filters" role="search">
+      <label>City
+        <select id="city"><option value="">All cities</option></select>
+      </label>
+      <label>Search
+        <input id="query" type="search" placeholder="Role or title">
+      </label>
+    </form>
+    <p id="count" aria-live="polite"></p>
+    <section id="jobs" class="jobs"></section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
